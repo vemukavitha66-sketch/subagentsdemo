@@ -15,4 +15,4 @@ jobs:
       - name: Install dependencies
         run: pip install fastapi httpx email-validator pytest
       - name: Run tests
-        run: pytest -v
+        run: python -m pytest -v

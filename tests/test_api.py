@@ -146,3 +146,11 @@ def test_delete_then_get(client, payload):
     assert client.delete("/employees/1").status_code == 204
     assert client.get("/employees/1").status_code == 404
     assert client.delete("/employees/1").status_code == 404
+
+
+def test_get_by_email(client, payload):
+    mk(client, payload)
+    r = client.get("/employees/by-email/ADA@example.com")
+    assert r.status_code == 200 and r.json()["id"] == 1
+    assert client.get("/employees/by-email/none@example.com").status_code == 404
+    assert client.get("/employees/by-email/bad").status_code == 422

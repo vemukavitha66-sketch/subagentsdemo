@@ -1,7 +1,6 @@
 from typing import List
 
 from fastapi import APIRouter, HTTPException, Path, Query, Response, status
-from pydantic import EmailStr
 
 from .schemas import EmployeeCreate, EmployeeOut, EmployeeUpdate
 from .service import DuplicateEmailError, EmployeeNotFoundError, service
@@ -33,15 +32,6 @@ def create_employee(data: EmployeeCreate):
 def list_employees(limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0)):
     """List employees (paginated)."""
     return service.list(limit, offset)
-
-
-@router.get("/by-email/{email}", response_model=EmployeeOut, responses=NOT_FOUND)
-def get_employee_by_email(email: EmailStr):
-    """Get one employee by email (case-insensitive)."""
-    try:
-        return service.get_by_email(email)
-    except EmployeeNotFoundError as e:
-        raise _404(e)
 
 
 @router.get("/{employee_id}", response_model=EmployeeOut, responses=NOT_FOUND)

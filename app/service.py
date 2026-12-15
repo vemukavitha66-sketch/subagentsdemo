@@ -42,14 +42,6 @@ class EmployeeService:
             except KeyError:
                 raise EmployeeNotFoundError(employee_id) from None
 
-    def get_by_email(self, email: str) -> EmployeeOut:
-        e = email.lower()
-        with self._lock:
-            for r in self._store.values():
-                if r.email.lower() == e:
-                    return r.model_copy()
-            raise EmployeeNotFoundError(email)
-
     def list(self, limit: Optional[int] = None, offset: int = 0) -> List[EmployeeOut]:
         with self._lock:
             items = list(self._store.values())[offset:]
